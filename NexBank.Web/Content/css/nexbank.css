@@ -1,0 +1,847 @@
+/* ============================================================
+   NexBank – Enterprise Banking UI
+   Bootstrap 5 compatible custom theme
+   ============================================================ */
+
+:root {
+  --nex-primary: #0a2540;
+  --nex-primary-light: #1a3a5c;
+  --nex-accent: #3d8bfd;
+  --nex-accent-hover: #0d6efd;
+  --nex-teal: #16a6a1;
+  --nex-sky: #e9f4fb;
+  --nex-success: #198754;
+  --nex-warning: #ffc107;
+  --nex-danger: #dc3545;
+  --nex-bg: #f0f4f8;
+  --nex-card: #ffffff;
+  --nex-text: #1a2332;
+  --nex-muted: #6b7c93;
+  --nex-border: #e3e8ef;
+  --nex-sidebar-width: 260px;
+  --nex-radius: 12px;
+  --nex-shadow: 0 4px 20px rgba(10, 37, 64, 0.08);
+  --nex-shadow-lg: 0 12px 40px rgba(10, 37, 64, 0.12);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--nex-bg);
+  color: var(--nex-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(61, 139, 253, 0.2); color: var(--nex-primary); }
+a { transition: color 0.15s ease; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: var(--nex-sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  background: linear-gradient(180deg, var(--nex-primary) 0%, #061828 100%);
+  color: #fff;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.35) transparent;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 8px; }
+.sidebar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.5); }
+.sidebar .brand {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  background: linear-gradient(110deg, #12314e, var(--nex-primary) 75%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sidebar nav { padding-bottom: 1.25rem; }
+.sidebar .brand img { height: 36px; width: auto; }
+.sidebar .brand-text {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+.sidebar .nav-link {
+  color: rgba(255,255,255,0.78);
+  padding: 0.65rem 1.25rem;
+  border-left: 3px solid transparent;
+  font-size: 0.92rem;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+  border-left-color: var(--nex-accent);
+}
+.sidebar .nav-link i {
+  width: 22px;
+  margin-right: 10px;
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+.sidebar .section-title {
+  padding: 1.1rem 1.25rem 0.35rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 600;
+}
+
+/* ---------- Main layout ---------- */
+.main-content {
+  margin-left: var(--nex-sidebar-width);
+  min-height: 100vh;
+  min-width: 0;
+}
+.topbar {
+  background: linear-gradient(100deg, #fff 0%, #fff 68%, #f4f9fd 100%);
+  border-bottom: 1px solid var(--nex-border);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.content-area {
+  padding: 1.75rem 2rem 3rem;
+  min-height: calc(100vh - 64px);
+}
+.content-area > .container,
+.content-area > .container-fluid { max-width: none; }
+.content-area h1,
+.content-area h2,
+.content-area h3,
+.content-area h4 { color: var(--nex-primary); }
+.content-area .card:not(.stat-card) {
+  border-color: var(--nex-border);
+  border-radius: var(--nex-radius);
+  box-shadow: 0 5px 20px rgba(10, 37, 64, 0.055);
+}
+.content-area .card:not(.stat-card) .card-header {
+  background: linear-gradient(100deg, #f5f9fc, #fff);
+  border-bottom-color: var(--nex-border);
+  color: var(--nex-primary);
+  font-weight: 600;
+}
+.content-area .table-card { overflow-x: auto; }
+.content-area .table { margin-bottom: 0; }
+.content-area .row { --bs-gutter-x: 1.25rem; }
+
+/* ---------- Cards & stats ---------- */
+.stat-card {
+  background: var(--nex-card);
+  border-radius: var(--nex-radius);
+  border: 1px solid var(--nex-border);
+  box-shadow: var(--nex-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--nex-accent), var(--nex-teal));
+}
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--nex-shadow-lg);
+}
+.stat-card .stat-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--nex-primary);
+  line-height: 1.2;
+  margin-top: 0.25rem;
+}
+.stat-card .stat-label {
+  font-size: 0.8rem;
+  color: var(--nex-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.stat-card .stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.stat-icon.blue { background: #e8f0fe; color: #1a5fb4; }
+.stat-icon.green { background: #e6f4ea; color: #137333; }
+.stat-icon.orange { background: #fef3e2; color: #b06000; }
+.stat-icon.purple { background: #f3e8ff; color: #7c3aed; }
+.stat-icon.red { background: #fce8e8; color: #c5221f; }
+
+.table-card {
+  background: var(--nex-card);
+  border-radius: var(--nex-radius);
+  border: 1px solid var(--nex-border);
+  box-shadow: var(--nex-shadow);
+  padding: 1.35rem;
+}
+
+/* ---------- Tables ---------- */
+.table thead th {
+  background: #f1f6fa;
+  color: var(--nex-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--nex-border);
+  white-space: nowrap;
+}
+.table td { vertical-align: middle; font-size: 0.9rem; }
+.table-hover tbody tr:hover { background: #edf6fc; }
+
+/* ---------- Buttons ---------- */
+.btn-nex {
+  background: linear-gradient(110deg, var(--nex-primary), #164e78);
+  border-color: var(--nex-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.55rem 1.25rem;
+}
+.btn-nex:hover {
+  background: var(--nex-primary-light);
+  border-color: var(--nex-primary-light);
+  color: #fff;
+}
+.btn-nex-outline {
+  border: 1.5px solid var(--nex-primary);
+  color: var(--nex-primary);
+  font-weight: 600;
+  border-radius: 8px;
+  background: transparent;
+}
+.btn-nex-outline:hover {
+  background: var(--nex-primary);
+  color: #fff;
+}
+
+/* ---------- Forms ---------- */
+.form-control, .form-select {
+  border-radius: 8px;
+  border-color: var(--nex-border);
+  padding: 0.55rem 0.85rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--nex-accent);
+  box-shadow: 0 0 0 0.2rem rgba(61, 139, 253, 0.2);
+}
+.input-group-text {
+  border-color: var(--nex-border);
+  color: var(--nex-muted);
+}
+.btn { transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.btn:hover { box-shadow: 0 4px 12px rgba(10, 37, 64, .12); }
+.content-area .alert { border-radius: 10px; }
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--nex-text);
+}
+
+/* ---------- Badges ---------- */
+.badge-status-active { background: var(--nex-success) !important; }
+.badge-status-pending { background: var(--nex-warning) !important; color: #000 !important; }
+.badge-status-suspended { background: var(--nex-danger) !important; }
+
+/* ---------- Public / Marketing ---------- */
+.hero {
+  background: linear-gradient(135deg, #0a2540 0%, #1a3a5c 45%, #0d3b66 100%);
+  color: #fff;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: rgba(61, 139, 253, 0.12);
+  top: -120px; right: -80px;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  bottom: -60px; left: 10%;
+}
+.hero-content { position: relative; z-index: 2; }
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+.hero .lead { font-size: 1.15rem; opacity: 0.9; max-width: 520px; }
+.feature-card {
+  background: #fff;
+  border-radius: var(--nex-radius);
+  border: 1px solid var(--nex-border);
+  padding: 1.75rem;
+  height: 100%;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--nex-shadow);
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--nex-shadow-lg);
+}
+.feature-card .icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.public-nav {
+  background: rgba(10, 37, 64, 0.95);
+  backdrop-filter: blur(8px);
+}
+.public-nav .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 500; }
+.public-nav .nav-link:hover { color: #fff !important; }
+.public-footer {
+  background: var(--nex-primary);
+  color: rgba(255,255,255,0.7);
+  padding: 2.5rem 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Login ---------- */
+.login-page {
+  background: linear-gradient(135deg, #0a2540 0%, #1a3a5c 50%, #0d3b66 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.login-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+  overflow: hidden;
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.28);
+  margin-right: auto;
+  margin-left: auto;
+}
+.login-page > form { width: 100%; }
+.login-header {
+  background: linear-gradient(125deg, #0a2540 0%, #164e78 58%, #2182bd 100%);
+  color: #fff;
+  padding: 1.75rem;
+  text-align: center;
+}
+.login-page {
+  background-image: radial-gradient(circle at 18% 18%, rgba(75, 171, 218, .22), transparent 28rem),
+                    radial-gradient(circle at 84% 82%, rgba(22, 166, 161, .2), transparent 24rem),
+                    linear-gradient(135deg, #0a2540 0%, #1a3a5c 50%, #0d3b66 100%);
+}
+.login-header img { height: 40px; margin-bottom: 0.5rem; }
+.login-page { box-sizing: border-box; padding: 1.25rem; }
+.login-page > form { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; }
+.login-page > form > .container { width: 100%; }
+.login-card .input-group { display: flex; }
+.login-card .input-group .form-control { min-height: 46px; }
+.login-card .form-control { padding: .65rem .8rem; }
+.login-card .form-control:focus { position: relative; z-index: 2; }
+.login-card .input-group-text { min-width: 46px; justify-content: center; }
+.login-card .btn-nex { min-height: 48px; }
+.login-card .alert { margin-bottom: 1rem; }
+@media (max-height: 560px) {
+  .login-page > form { align-items: flex-start; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.show { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .content-area { padding: 1.25rem 1rem 2rem; }
+}
+
+/* ---------- Utilities ---------- */
+.text-nex { color: var(--nex-primary) !important; }
+.bg-nex { background: var(--nex-primary) !important; }
+.border-nex { border-color: var(--nex-border) !important; }
+.shadow-nex { box-shadow: var(--nex-shadow) !important; }
+
+
+/* ============================================================
+   GLOBAL SCROLLING FIX – ALL VIEWS
+   Mobile, Tablet and Desktop
+   ============================================================ */
+
+/* Allow the document to scroll naturally */
+html {
+    width: 100%;
+    min-height: 100%;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Main application layout */
+.main-content {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow: visible !important;
+    overflow-y: visible !important;
+}
+
+/* Main page content */
+.content-area {
+    min-height: calc(100vh - 64px);
+    min-height: calc(100dvh - 64px);
+    height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 3rem;
+}
+
+/* Header remains visible while scrolling */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Sidebar gets its own independent scrolling */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+}
+
+/* Tables scroll horizontally when required */
+.table-responsive,
+.table-card {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent content from forcing horizontal page overflow */
+.container,
+.container-fluid,
+.row,
+.card,
+.card-body {
+    min-width: 0;
+}
+
+/* Long forms and cards */
+.card,
+.stat-card,
+.feature-card {
+    max-width: 100%;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 991.98px) {
+
+    html,
+    body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        height: auto !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: visible !important;
+    }
+
+    .content-area {
+        width: 100%;
+        min-height: calc(100vh - 60px);
+        min-height: calc(100dvh - 60px);
+        height: auto !important;
+        overflow: visible !important;
+        padding: 1rem 0.85rem 3rem;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto !important;
+        z-index: 1050;
+    }
+
+    .row {
+        flex-wrap: wrap;
+    }
+
+    .table-responsive,
+    .table-card {
+        overflow-x: auto;
+        overflow-y: visible;
+        max-width: 100%;
+    }
+}
+
+/* ============================================================
+   SMALL MOBILE DEVICES
+   ============================================================ */
+
+@media (max-width: 575.98px) {
+
+    .content-area {
+        padding: 0.85rem 0.65rem 3rem;
+    }
+
+    .topbar {
+        padding: 0.75rem;
+    }
+
+    .card-body {
+        overflow-wrap: break-word;
+    }
+
+    .table {
+        white-space: nowrap;
+    }
+
+    .login-page {
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto !important;
+        overflow-y: auto !important;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+}
+
+/* ============================================================
+   LOGIN PAGE SCROLLING
+   ============================================================ */
+
+.login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================================
+   ACCESSIBILITY AND TOUCH SCROLLING
+   ============================================================ */
+
+* {
+    -webkit-overflow-scrolling: touch;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* =====================================================
+   NEXBANK ADMIN DASHBOARD – FULL PAGE SCROLLING
+   ===================================================== */
+
+.admin-dashboard,
+.admin-content,
+.admin-dashboard-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+    .admin-dashboard main,
+    .admin-content main {
+        min-height: 100%;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .admin-dashboard .dashboard-content,
+    .admin-content .dashboard-content {
+        height: auto !important;
+        min-height: 100vh;
+        overflow: visible !important;
+        padding-bottom: 40px;
+    }
+
+    /* Dashboard cards */
+    .admin-dashboard .card,
+    .admin-dashboard .row {
+        min-height: auto;
+    }
+
+/* Desktop and mobile document scrolling */
+html,
+body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Mobile */
+@media (max-width: 991.98px) {
+    .admin-dashboard,
+    .admin-content,
+    .admin-dashboard-wrapper {
+        width: 100%;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+        .admin-dashboard .dashboard-content,
+        .admin-content .dashboard-content {
+            padding-bottom: 60px;
+        }
+}
+
+/* =====================================================
+   ADMIN DASHBOARD - RESPONSIVE SCROLLING
+   ===================================================== */
+
+html {
+    min-height: 100%;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+.main-content {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+#MainContent {
+    display: block;
+    min-height: 100%;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.admin-dashboard-page {
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    min-height: calc(100dvh - 64px);
+    height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 40px;
+}
+
+    .admin-dashboard-page .row {
+        height: auto !important;
+    }
+
+    .admin-dashboard-page .card {
+        max-width: 100%;
+    }
+
+    .admin-dashboard-page .table-card {
+        min-width: 0;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+    }
+
+    .admin-dashboard-page .table {
+        min-width: 500px;
+    }
+
+/* Desktop */
+@media (min-width: 992px) {
+    .admin-dashboard-page {
+        padding-bottom: 50px;
+    }
+}
+
+/* Mobile and tablet */
+@media (max-width: 991.98px) {
+
+    .main-content {
+        margin-left: 0 !important;
+        overflow: visible !important;
+    }
+
+    .admin-dashboard-page {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 60px;
+    }
+
+        .admin-dashboard-page .row {
+            flex-wrap: wrap;
+        }
+
+        .admin-dashboard-page .table-card {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+}
+
+/* Small mobile */
+@media (max-width: 575.98px) {
+    .admin-dashboard-page {
+        padding-bottom: 70px;
+    }
+
+        .admin-dashboard-page .table {
+            min-width: 550px;
+        }
+}
+
+
+
+
+/* Sidebar navigation and account actions: independent scrolling */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden !important;
+}
+.sidebar > .brand {
+    flex: 0 0 auto;
+}
+.sidebar > nav.nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-y: contain;
+    padding-bottom: .75rem;
+}
+.sidebar-account {
+    flex: 0 0 auto;
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    padding: .35rem 0 .75rem;
+    background: linear-gradient(180deg, rgba(6,24,40,.96), #061828 20%);
+    border-top: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 -8px 18px rgba(0,0,0,.14);
+}
+.sidebar-account .section-title {
+    padding-top: .45rem;
+}
+.sidebar-account .nav-link {
+    padding-top: .55rem;
+    padding-bottom: .55rem;
+}
+
+
+/* Customer sidebar: force a single full-width vertical navigation column. */
+.sidebar > nav.nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0;
+}
+.sidebar > nav.nav > *,
+.sidebar > nav.nav .nav-link {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.sidebar > nav.nav .nav-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    padding-left: 1.25rem;
+    padding-right: 1rem;
+}
+.sidebar > nav.nav .section-title {
+    width: 100%;
+    flex: 0 0 auto;
+}
+.sidebar-account { width: 100%; }
+@media (max-width: 991.98px) {
+    .sidebar { width: min(var(--nex-sidebar-width), 86vw); }
+    .main-content { margin-left: 0; }
+}
+
+/* Consistent Bootstrap audit-log table sizing and responsive behaviour. */
+.audit-log-table { min-width: 1050px; }
+.audit-log-table th, .audit-log-table td { padding: .75rem .85rem; }
+.audit-log-table td { max-width: 280px; overflow-wrap: anywhere; }
+.audit-log-table thead th { vertical-align: middle; }
+.sidebar > nav.nav .nav-link.active { color: #fff; background: rgba(61,139,253,.20); border-left-color: var(--nex-accent); }

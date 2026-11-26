@@ -1,0 +1,166 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\2026\\NexBank\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|d:\\2026\\nexbank\\nexbank.web\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|solutionrelative:nexbank.web\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|D:\\2026\\NexBank\\nexbank.web\\public\\home.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|solutionrelative:nexbank.web\\public\\home.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|D:\\2026\\NexBank\\nexbank.web\\api\\branches\\getbranches.ashx||{DAB1E6DB-4119-49A3-ACE3-0FE8F3E0669F}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|solutionrelative:nexbank.web\\api\\branches\\getbranches.ashx||{DAB1E6DB-4119-49A3-ACE3-0FE8F3E0669F}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|D:\\2026\\NexBank\\nexbank.web\\api\\branches\\getbranches.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|solutionrelative:nexbank.web\\api\\branches\\getbranches.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|D:\\2026\\NexBank\\nexbank.web\\api\\transactions\\withdraw.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|solutionrelative:nexbank.web\\api\\transactions\\withdraw.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|D:\\2026\\NexBank\\nexbank.web\\api\\auth\\changepassword.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|solutionrelative:nexbank.web\\api\\auth\\changepassword.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|D:\\2026\\NexBank\\nexbank.web\\api\\transactions\\deposit.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}|NexBank.Web\\NexBank.Web.csproj|solutionrelative:nexbank.web\\api\\transactions\\deposit.ashx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Home.aspx",
+              "DocumentMoniker": "D:\\2026\\NexBank\\NexBank.Web\\Public\\Home.aspx",
+              "RelativeDocumentMoniker": "NexBank.Web\\Public\\Home.aspx",
+              "ToolTip": "D:\\2026\\NexBank\\NexBank.Web\\Public\\Home.aspx",
+              "RelativeToolTip": "NexBank.Web\\Public\\Home.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-11-23T16:05:46.294Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GetBranches.ashx",
+              "DocumentMoniker": "D:\\2026\\NexBank\\NexBank.Web\\API\\Branches\\GetBranches.ashx",
+              "RelativeDocumentMoniker": "NexBank.Web\\API\\Branches\\GetBranches.ashx",
+              "ToolTip": "D:\\2026\\NexBank\\NexBank.Web\\API\\Branches\\GetBranches.ashx",
+              "RelativeToolTip": "NexBank.Web\\API\\Branches\\GetBranches.ashx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000192|",
+              "WhenOpened": "2026-11-21T16:46:45.881Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ChangePassword.ashx.cs",
+              "DocumentMoniker": "D:\\2026\\NexBank\\NexBank.Web\\API\\Auth\\ChangePassword.ashx.cs",
+              "RelativeDocumentMoniker": "NexBank.Web\\API\\Auth\\ChangePassword.ashx.cs",
+              "ToolTip": "D:\\2026\\NexBank\\NexBank.Web\\API\\Auth\\ChangePassword.ashx.cs",
+              "RelativeToolTip": "NexBank.Web\\API\\Auth\\ChangePassword.ashx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T16:45:08.256Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GetBranches.ashx.cs",
+              "DocumentMoniker": "D:\\2026\\NexBank\\NexBank.Web\\API\\Branches\\GetBranches.ashx.cs",
+              "RelativeDocumentMoniker": "NexBank.Web\\API\\Branches\\GetBranches.ashx.cs",
+              "ToolTip": "D:\\2026\\NexBank\\NexBank.Web\\API\\Branches\\GetBranches.ashx.cs",
+              "RelativeToolTip": "NexBank.Web\\API\\Branches\\GetBranches.ashx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T16:43:24.392Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\2026\\NexBank\\NexBank.Web\\Web.config",
+              "RelativeDocumentMoniker": "NexBank.Web\\Web.config",
+              "ToolTip": "D:\\2026\\NexBank\\NexBank.Web\\Web.config",
+              "RelativeToolTip": "NexBank.Web\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-11-21T07:30:39.885Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Withdraw.ashx.cs",
+              "DocumentMoniker": "D:\\2026\\NexBank\\NexBank.Web\\API\\Transactions\\Withdraw.ashx.cs",
+              "RelativeDocumentMoniker": "NexBank.Web\\API\\Transactions\\Withdraw.ashx.cs",
+              "ToolTip": "D:\\2026\\NexBank\\NexBank.Web\\API\\Transactions\\Withdraw.ashx.cs",
+              "RelativeToolTip": "NexBank.Web\\API\\Transactions\\Withdraw.ashx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T07:11:12.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Deposit.ashx.cs",
+              "DocumentMoniker": "D:\\2026\\NexBank\\NexBank.Web\\API\\Transactions\\Deposit.ashx.cs",
+              "RelativeDocumentMoniker": "NexBank.Web\\API\\Transactions\\Deposit.ashx.cs",
+              "ToolTip": "D:\\2026\\NexBank\\NexBank.Web\\API\\Transactions\\Deposit.ashx.cs",
+              "RelativeToolTip": "NexBank.Web\\API\\Transactions\\Deposit.ashx.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T07:11:12.358Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

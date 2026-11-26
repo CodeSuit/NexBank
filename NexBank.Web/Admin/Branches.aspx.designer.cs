@@ -1,0 +1,1 @@
+namespace NexBank.Web.Admin { public partial class Branches { protected global::System.Web.UI.WebControls.Panel pnlMessage; protected global::System.Web.UI.WebControls.Literal litMessage; protected global::System.Web.UI.WebControls.TextBox txtSearch; protected global::System.Web.UI.WebControls.Button btnSearch; protected global::System.Web.UI.WebControls.GridView gv; } }

@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0" DefaultTargets="Build">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>NexBank.Web</RootNamespace>
+    <AssemblyName>NexBank.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.7.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.6, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.6\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.FriendlyUrls, Version=1.0.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.FriendlyUrls.Core.1.0.2\lib\net45\Microsoft.AspNet.FriendlyUrls.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.2\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.3.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.3.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NexBank.BLL\NexBank.BLL.csproj">
+      <Project>{00724A1F-0000-4000-8000-000000000001}</Project>
+      <Name>NexBank.BLL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NexBank.Common\NexBank.Common.csproj">
+      <Project>{04108E40-0000-4000-8000-000000000001}</Project>
+      <Name>NexBank.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NexBank.DAL\NexBank.DAL.csproj">
+      <Project>{00E3909A-0000-4000-8000-000000000001}</Project>
+      <Name>NexBank.DAL</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\**\*" />
+    <Content Include="App_Data\KycDocuments\demo-kyc-sample.pdf" />
+    <Content Include="Public\About.aspx" />
+    <Content Include="Public\About.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\About.aspx.designer.cs" />
+    <Content Include="Public\AdminLogin.aspx" />
+    <Content Include="Public\AdminLogin.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\AdminLogin.aspx.designer.cs" />
+    <Content Include="Public\CEOLogin.aspx" />
+    <Content Include="Public\CEOLogin.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\CEOLogin.aspx.designer.cs" />
+    <Content Include="Public\ChangePassword.aspx" />
+    <Content Include="Public\ChangePassword.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\ChangePassword.aspx.designer.cs" />
+    <Content Include="Public\Contact.aspx" />
+    <Content Include="Public\Contact.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\Contact.aspx.designer.cs" />
+    <Content Include="Public\ForgotPassword.aspx" />
+    <Content Include="Public\ForgotPassword.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\ForgotPassword.aspx.designer.cs" />
+    <Content Include="Public\Home.aspx" />
+    <Content Include="Public\Home.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\Home.aspx.designer.cs" />
+    <Content Include="Public\Login.aspx" />
+    <Content Include="Public\Login.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\Login.aspx.designer.cs" />
+    <Content Include="Public\Logout.aspx" />
+    <Content Include="Public\Logout.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\Logout.aspx.designer.cs" />
+    <Content Include="Public\StaffLogin.aspx" />
+    <Content Include="Public\StaffLogin.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Public\StaffLogin.aspx.designer.cs" />
+    <Content Include="Customer\AccountDetails.aspx" />
+    <Content Include="Customer\AccountDetails.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\AccountDetails.aspx.designer.cs" />
+    <Content Include="Customer\Accounts.aspx" />
+    <Content Include="Customer\Accounts.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Accounts.aspx.designer.cs" />
+    <Content Include="Customer\Beneficiaries.aspx" />
+    <Content Include="Customer\Beneficiaries.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Beneficiaries.aspx.designer.cs" />
+    <Content Include="Customer\Complaints.aspx" />
+    <Content Include="Customer\Complaints.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Complaints.aspx.designer.cs" />
+    <Content Include="Customer\Dashboard.aspx" />
+    <Content Include="Customer\Dashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Dashboard.aspx.designer.cs" />
+    <Content Include="Customer\Loans.aspx" />
+    <Content Include="Customer\Loans.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Loans.aspx.designer.cs" />
+    <Content Include="Customer\Passbook.aspx" />
+    <Content Include="Customer\Passbook.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Passbook.aspx.designer.cs" />
+    <Content Include="Customer\LoanSchedule.aspx" />
+    <Content Include="Customer\LoanSchedule.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\LoanSchedule.aspx.designer.cs" />
+    <Content Include="Customer\Notifications.aspx" />
+    <Content Include="Customer\Notifications.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Notifications.aspx.designer.cs" />
+    <Content Include="Customer\Profile.aspx" />
+    <Content Include="Customer\Profile.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Profile.aspx.designer.cs" />
+    <Content Include="Customer\ServiceRequests.aspx" />
+    <Content Include="Customer\ServiceRequests.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\ServiceRequests.aspx.designer.cs" />
+    <Content Include="Customer\Statements.aspx" />
+    <Content Include="Customer\Statements.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Statements.aspx.designer.cs" />
+    <Content Include="Customer\Transactions.aspx" />
+    <Content Include="Customer\Transactions.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Transactions.aspx.designer.cs" />
+    <Content Include="Customer\Transfer.aspx" />
+    <Content Include="Customer\Transfer.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Customer\Transfer.aspx.designer.cs" />
+    <Content Include="Branch\Dashboard.aspx" />
+    <Content Include="Branch\Dashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Branch\Dashboard.aspx.designer.cs" />
+    <Content Include="Employee\AccountOpening.aspx" />
+    <Content Include="Employee\AccountOpening.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\AccountOpening.aspx.designer.cs" />
+    <Content Include="Employee\ApprovalQueue.aspx" />
+    <Content Include="Employee\ApprovalQueue.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\ApprovalQueue.aspx.designer.cs" />
+    <Content Include="Employee\Complaints.aspx" />
+    <Content Include="Employee\Complaints.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\Complaints.aspx.designer.cs" />
+    <Content Include="Employee\Customers.aspx" />
+    <Content Include="Employee\Customers.aspx.designer.cs" />
+    <Content Include="Employee\Dashboard.aspx" />
+    <Content Include="Employee\Dashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\Dashboard.aspx.designer.cs" />
+    <Content Include="Employee\Deposits.aspx" />
+    <Content Include="Employee\Deposits.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\Deposits.aspx.designer.cs" />
+    <Content Include="Employee\PrintPassbook.aspx" />
+    <Content Include="Employee\PrintPassbook.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\PrintPassbook.aspx.designer.cs" />
+    <Content Include="Employee\LoanReview.aspx" />
+    <Content Include="Employee\LoanReview.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\LoanReview.aspx.designer.cs" />
+    <Content Include="Employee\EmiPayments.aspx" />
+    <Content Include="Employee\EmiPayments.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\EmiPayments.aspx.designer.cs" />
+    <Content Include="Employee\KycReview.aspx" />
+    <Content Include="Employee\AccountActivation.aspx" />
+    <Content Include="Employee\AccountDeactivation.aspx" />
+    <Content Include="Employee\AccountDeactivation.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\AccountDeactivation.aspx.designer.cs" />
+    <Content Include="Employee\KycDocument.aspx" />
+    <Content Include="Employee\Transactions.aspx" />
+    <Content Include="Employee\Transactions.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\Transactions.aspx.designer.cs" />
+    <Content Include="Employee\Withdrawals.aspx" />
+    <Content Include="Employee\Withdrawals.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Employee\Withdrawals.aspx.designer.cs" />
+    <Content Include="Branch\**\*" />
+    <Content Include="Regional\Dashboard.aspx" />
+    <Content Include="Regional\Dashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Regional\Dashboard.aspx.designer.cs" />
+    <Content Include="Admin\AuditLogs.aspx" />
+    <Content Include="Admin\AuditLogs.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\AuditLogs.aspx.designer.cs" />
+    <Content Include="Admin\Branches.aspx" />
+    <Content Include="Admin\Branches.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\Branches.aspx.designer.cs" />
+    <Content Include="Admin\Dashboard.aspx" />
+    <Content Include="Admin\Dashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\Dashboard.aspx.designer.cs" />
+    <Content Include="Admin\Customers.aspx" />
+    <Content Include="Admin\Customers.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\Customers.aspx.designer.cs" />
+    <Content Include="Admin\Departments.aspx" />
+    <Content Include="Admin\Departments.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\Departments.aspx.designer.cs" />
+    <Content Include="Admin\Roles.aspx" />
+    <Content Include="Admin\Roles.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\Roles.aspx.designer.cs" />
+    <Content Include="Admin\Settings.aspx" />
+    <Content Include="Admin\Settings.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\Settings.aspx.designer.cs" />
+    <Content Include="Admin\Users.aspx" />
+    <Content Include="Admin\Users.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Admin\Users.aspx.designer.cs" />
+    <Content Include="Executive\AuditDashboard.aspx" />
+    <Content Include="Executive\AuditDashboard.aspx.designer.cs" />
+    <Content Include="Executive\CEODashboard.aspx" />
+    <Content Include="Executive\CEODashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Executive\CEODashboard.aspx.designer.cs" />
+    <Content Include="Executive\CFOReports.aspx" />
+    <Content Include="Executive\CFOReports.aspx.designer.cs" />
+    <Content Include="Executive\ComplianceDashboard.aspx" />
+    <Content Include="Executive\ComplianceDashboard.aspx.designer.cs" />
+    <Content Include="Executive\COODashboard.aspx" />
+    <Content Include="Executive\COODashboard.aspx.designer.cs" />
+    <Content Include="Executive\RiskDashboard.aspx" />
+    <Content Include="Executive\RiskDashboard.aspx.designer.cs" />
+    <Content Include="Reports\Default.aspx" />
+    <Content Include="Reports\Default.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Content>
+    <Content Include="Reports\Default.aspx.designer.cs" />
+    <Content Include="Error\**\*" />
+    <Content Include="Setup\**\*" />
+    <Content Include="MasterPages\Main.Master" />
+    <Content Include="MasterPages\NexBank.Master" />
+    <Content Include="ViewSwitcher.ascx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="API\Accounts\GetAccount.ashx.cs">
+      <DependentUpon>GetAccount.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Accounts\GetMyAccounts.ashx.cs">
+      <DependentUpon>GetMyAccounts.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Accounts\GetTransactions.ashx.cs">
+      <DependentUpon>GetTransactions.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Auth\ChangePassword.ashx.cs">
+      <DependentUpon>ChangePassword.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Auth\Login.ashx.cs">
+      <DependentUpon>Login.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Auth\Logout.ashx.cs">
+      <DependentUpon>Logout.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Branches\GetBranches.ashx.cs">
+      <DependentUpon>GetBranches.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Core\ApiBaseHandler.cs" />
+    <Compile Include="API\Core\ApiJson.cs" />
+    <Compile Include="API\Core\ApiResponse.cs" />
+    <Compile Include="API\Core\ApiSession.cs" />
+    <Compile Include="API\Transactions\Deposit.ashx.cs">
+      <DependentUpon>Deposit.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="API\Transactions\Withdraw.ashx.cs">
+      <DependentUpon>Withdraw.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Code\BasePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Code\SessionHelper.cs" />
+    <Compile Include="Code\PassbookPdfHelper.cs" />
+    <Compile Include="Public\**\*.cs" />
+    <Compile Include="Customer\**\*.cs" />
+    <Compile Include="Employee\AccountOpening.aspx.cs" />
+    <Compile Include="Employee\AccountOpening.aspx.designer.cs" />
+    <Compile Include="Employee\ApprovalQueue.aspx.cs" />
+    <Compile Include="Employee\ApprovalQueue.aspx.designer.cs" />
+    <Compile Include="Branch\Dashboard.aspx.designer.cs" />
+    <Compile Include="Customer\Complaints.aspx.designer.cs" />
+    <Compile Include="Employee\Complaints.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employee\Complaints.aspx.designer.cs" />
+    <Compile Include="Employee\Customers.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employee\Customers.aspx.designer.cs" />
+    <Compile Include="Employee\Dashboard.aspx.cs" />
+    <Compile Include="Employee\Dashboard.aspx.designer.cs" />
+    <Compile Include="Employee\Deposits.aspx.cs" />
+    <Compile Include="Employee\Deposits.aspx.designer.cs" />
+    <Compile Include="Employee\PrintPassbook.aspx.cs" />
+    <Compile Include="Employee\PrintPassbook.aspx.designer.cs" />
+    <Compile Include="Employee\EmiPayments.aspx.cs" />
+    <Compile Include="Employee\EmiPayments.aspx.designer.cs" />
+    <Compile Include="Employee\KycDocument.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employee\KycReview.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employee\KycReview.aspx.designer.cs" />
+    <Compile Include="Employee\AccountActivation.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employee\AccountActivation.aspx.designer.cs" />
+    <Compile Include="Employee\AccountDeactivation.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employee\AccountDeactivation.aspx.designer.cs" />
+    <Compile Include="Employee\LoanReview.aspx.cs" />
+    <Compile Include="Employee\LoanReview.aspx.designer.cs" />
+    <Compile Include="Employee\Transactions.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employee\Transactions.aspx.designer.cs" />
+    <Compile Include="Employee\Withdrawals.aspx.cs" />
+    <Compile Include="Employee\Withdrawals.aspx.designer.cs" />
+    <Compile Include="Branch\**\*.cs" />
+    <Compile Include="Regional\**\*.cs" />
+    <Compile Include="Admin\**\*.cs" />
+    <Compile Include="Executive\AuditDashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Executive\AuditDashboard.aspx.designer.cs" />
+    <Compile Include="Executive\CEODashboard.aspx.cs" />
+    <Compile Include="Executive\CEODashboard.aspx.designer.cs" />
+    <Compile Include="Executive\CFOReports.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Executive\CFOReports.aspx.designer.cs" />
+    <Compile Include="Executive\ComplianceDashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Executive\ComplianceDashboard.aspx.designer.cs" />
+    <Compile Include="Executive\COODashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Executive\COODashboard.aspx.designer.cs" />
+    <Compile Include="Executive\RiskDashboard.aspx.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Executive\RiskDashboard.aspx.designer.cs" />
+    <Compile Include="Reports\**\*.cs" />
+    <Compile Include="Setup\**\*.cs" />
+    <Compile Include="MasterPages\Main.Master.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPages\Main.Master.designer.cs" />
+    <Compile Include="MasterPages\NexBank.Master.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPages\NexBank.Master.designer.cs" />
+    <Compile Include="Error\**\*.cs" />
+    <Compile Include="Site.Mobile.Master.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.designer.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.designer.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="API\Auth\Login.ashx" />
+    <Content Include="API\Auth\Logout.ashx" />
+    <Content Include="API\Auth\ChangePassword.ashx" />
+    <Content Include="API\Accounts\GetAccount.ashx" />
+    <Content Include="API\Accounts\GetMyAccounts.ashx" />
+    <Content Include="API\Accounts\GetTransactions.ashx" />
+    <Content Include="API\Transactions\Deposit.ashx" />
+    <Content Include="API\Transactions\Withdraw.ashx" />
+    <Content Include="API\Branches\GetBranches.ashx" />
+    <None Include="packages.config" />
+    <Content Include="Site.Mobile.Master" />
+    <None Include="Properties\PublishProfiles\FolderProfile6.pubxml" />
+    <None Include="Properties\PublishProfiles\site105620-WebDeploy1.pubxml" />
+    <None Include="Properties\PublishProfiles\site105620-WebDeploy2.pubxml" />
+    <None Include="Properties\PublishProfiles\site105620-WebDeploy3.pubxml" />
+    <None Include="Properties\PublishProfiles\site105620-WebDeploy4.pubxml" />
+    <None Include="Properties\PublishProfiles\site105620-WebDeploy5.pubxml" />
+    <None Include="Properties\PublishProfiles\site105620-WebDeploy6.pubxml" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != '' And Exists('$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets')" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:5050/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+</Project>

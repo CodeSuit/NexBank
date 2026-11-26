@@ -1,0 +1,320 @@
+
+<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="NexBank.master.cs"
+    Inherits="NexBank.Web.MasterPages.NexBank" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NexBank | <asp:Literal ID="litPageTitle"
+        runat="server" Text="Banking Portal" /></title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet" />
+
+    <link href="<%= ResolveUrl("~/Content/css/nexbank.css") %>"
+          rel="stylesheet" />
+
+    <style>
+        /* Public pages: homepage and sign-in pages */
+        body.public-page {
+            margin: 0;
+            background: #fff;
+        }
+
+        body.public-page .sidebar,
+        body.public-page .topbar {
+            display: none !important;
+        }
+
+        body.public-page .main-content {
+            width: 100% !important;
+            min-height: 100vh;
+            margin-left: 0 !important;
+            padding: 0 !important;
+        }
+
+        body.public-page .content-area {
+            width: 100%;
+            padding: 0 !important;
+            margin: 0;
+        }
+
+        /* Authenticated portal layout */
+        body.portal-page {
+            background: #f4f7fb;
+        }
+
+        body.portal-page .main-content {
+            min-width: 0;
+        }
+
+        body.portal-page .content-area {
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Mobile navigation */
+        @media (max-width: 767.98px) {
+            body.portal-page .sidebar {
+                z-index: 1050;
+            }
+
+            body.portal-page .main-content {
+                margin-left: 0;
+            }
+
+            body.portal-page .topbar {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+
+<body class="<%= Request.AppRelativeCurrentExecutionFilePath.ToLowerInvariant().Contains("/public/")
+    ? "public-page" : "portal-page" %>">
+
+    <form id="form1" runat="server">
+
+        <!-- Authenticated portal sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <a href="<%= ResolveUrl("~/Public/Home.aspx") %>"
+                   class="d-flex align-items-center gap-2 text-decoration-none">
+
+                    <img src="<%= ResolveUrl("~/Content/img/icon-bank.svg") %>"
+                         alt="NexBank"
+                         width="36"
+                         height="36" />
+
+                    <span class="brand-text">NexBank</span>
+                </a>
+            </div>
+
+            <nav class="nav flex-column mt-2">
+
+                <!-- Customer navigation -->
+                <asp:PlaceHolder ID="phCustomerNav" runat="server"
+                    Visible="false">
+
+                    <div class="section-title">Customer Banking</div>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Customer/Dashboard.aspx") %>">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Customer/Accounts.aspx") %>">
+                        <i class="bi bi-wallet2"></i> My Accounts
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Customer/Transfer.aspx") %>">
+                        <i class="bi bi-arrow-left-right"></i> Transfers
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Customer/Transactions.aspx") %>">
+                        <i class="bi bi-list-ul"></i> Transactions
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Customer/Beneficiaries.aspx") %>">
+                        <i class="bi bi-people"></i> Beneficiaries
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Customer/Loans.aspx") %>">
+                        <i class="bi bi-cash-stack"></i> Loans
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Customer/Profile.aspx") %>">
+                        <i class="bi bi-person"></i> My Profile
+                    </a>
+
+                </asp:PlaceHolder>
+
+                <!-- Staff and branch navigation -->
+                <asp:PlaceHolder ID="phEmployeeNav" runat="server"
+                    Visible="false">
+
+                    <div class="section-title">Branch Operations</div>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/Dashboard.aspx") %>">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/Customers.aspx") %>">
+                        <i class="bi bi-people"></i> Customers
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/AccountOpening.aspx") %>">
+                        <i class="bi bi-folder-plus"></i> Account Opening
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/Deposits.aspx") %>">
+                        <i class="bi bi-box-arrow-in-down"></i> Deposits
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/Withdrawals.aspx") %>">
+                        <i class="bi bi-box-arrow-up"></i> Withdrawals
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/Transactions.aspx") %>">
+                        <i class="bi bi-list-ul"></i> Transactions
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/ApprovalQueue.aspx") %>">
+                        <i class="bi bi-check2-square"></i> Approvals
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Employee/LoanReview.aspx") %>">
+                        <i class="bi bi-cash-stack"></i> Loan Review
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Reports/Default.aspx") %>">
+                        <i class="bi bi-file-earmark-bar-graph"></i> Reports
+                    </a>
+
+                </asp:PlaceHolder>
+
+                <!-- Executive navigation -->
+                <asp:PlaceHolder ID="phExecutiveNav" runat="server"
+                    Visible="false">
+
+                    <div class="section-title">Executive Management</div>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Executive/CEODashboard.aspx") %>">
+                        <i class="bi bi-graph-up"></i> CEO Dashboard
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Executive/CFOReports.aspx") %>">
+                        <i class="bi bi-pie-chart"></i> Financial Reports
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Reports/Default.aspx") %>">
+                        <i class="bi bi-file-earmark-bar-graph"></i> Reports
+                    </a>
+
+                </asp:PlaceHolder>
+
+                <!-- Administrator navigation -->
+                <asp:PlaceHolder ID="phAdminNav" runat="server"
+                    Visible="false">
+
+                    <div class="section-title">Administration</div>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Admin/Users.aspx") %>">
+                        <i class="bi bi-person-gear"></i> User Management
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Admin/Roles.aspx") %>">
+                        <i class="bi bi-shield-lock"></i> Roles &amp; Permissions
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Admin/Branches.aspx") %>">
+                        <i class="bi bi-building"></i> Branches
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Admin/AuditLogs.aspx") %>">
+                        <i class="bi bi-journal-text"></i> Audit Logs
+                    </a>
+
+                    <a class="nav-link"
+                       href="<%= ResolveUrl("~/Reports/Default.aspx") %>">
+                        <i class="bi bi-file-earmark-bar-graph"></i> Reports
+                    </a>
+
+                </asp:PlaceHolder>
+
+                <!-- Account actions -->
+                <div class="section-title mt-3">Account</div>
+
+                <a class="nav-link"
+                   href="<%= ResolveUrl("~/Public/Logout.aspx") %>">
+                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- Authenticated portal content -->
+        <div class="main-content">
+
+            <header class="topbar">
+
+                <div class="d-flex align-items-center">
+
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary d-md-none me-2"
+                            onclick="document.getElementById('sidebar').classList.toggle('show')"
+                            aria-label="Toggle sidebar">
+
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <asp:Literal ID="litTopTitle" runat="server" />
+
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <span class="text-muted small">
+                        <i class="bi bi-person-circle"></i>
+                        <asp:Literal ID="litUserName" runat="server" />
+                    </span>
+
+                    <span class="badge bg-secondary">
+                        <asp:Literal ID="litUserRole" runat="server" />
+                    </span>
+
+                </div>
+
+            </header>
+
+            <main class="content-area">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+
+        </div>
+
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+namespace NexBank.Web.Admin { public partial class AuditLogs { protected global::System.Web.UI.WebControls.TextBox txtSearch,txtFrom,txtTo; protected global::System.Web.UI.WebControls.Button btnSearch; protected global::System.Web.UI.WebControls.Label lblFilterError; protected global::System.Web.UI.WebControls.GridView gv; } }

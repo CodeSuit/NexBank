@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="NexBank.Common\NexBank.Common.csproj" Id="04108e40-0000-4000-8000-000000000001" />
+  <Project Path="NexBank.DAL\NexBank.DAL.csproj" Id="00e3909a-0000-4000-8000-000000000001" />
+  <Project Path="NexBank.BLL\NexBank.BLL.csproj" Id="00724a1f-0000-4000-8000-000000000001" />
+  <Project Path="NexBank.Api\NexBank.Api.csproj" Id="b2c3d4e5-f6a7-8901-bcde-f12345678901" />
+  <Project Path="NexBank.Web\NexBank.Web.csproj" Id="a1b2c3d4-e5f6-7890-abcd-ef1234567890" />
+</Solution>

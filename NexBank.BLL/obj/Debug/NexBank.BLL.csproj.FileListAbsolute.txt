@@ -1,0 +1,11 @@
+D:\2026\NexBank\NexBank.BLL\bin\Debug\NexBank.BLL.dll
+D:\2026\NexBank\NexBank.BLL\bin\Debug\NexBank.BLL.pdb
+D:\2026\NexBank\NexBank.BLL\bin\Debug\NexBank.Common.dll
+D:\2026\NexBank\NexBank.BLL\bin\Debug\NexBank.DAL.dll
+D:\2026\NexBank\NexBank.BLL\bin\Debug\NexBank.Common.pdb
+D:\2026\NexBank\NexBank.BLL\bin\Debug\NexBank.DAL.pdb
+D:\2026\NexBank\NexBank.BLL\obj\Debug\NexBank.BLL.csproj.AssemblyReference.cache
+D:\2026\NexBank\NexBank.BLL\obj\Debug\NexBank.BLL.csproj.CoreCompileInputs.cache
+D:\2026\NexBank\NexBank.BLL\obj\Debug\NexBank..A057648D.Up2Date
+D:\2026\NexBank\NexBank.BLL\obj\Debug\NexBank.BLL.dll
+D:\2026\NexBank\NexBank.BLL\obj\Debug\NexBank.BLL.pdb

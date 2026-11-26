@@ -1,0 +1,6 @@
+D:\2026\NexBank\NexBank.Common\bin\Debug\NexBank.Common.dll
+D:\2026\NexBank\NexBank.Common\bin\Debug\NexBank.Common.pdb
+D:\2026\NexBank\NexBank.Common\obj\Debug\NexBank.Common.csproj.AssemblyReference.cache
+D:\2026\NexBank\NexBank.Common\obj\Debug\NexBank.Common.csproj.CoreCompileInputs.cache
+D:\2026\NexBank\NexBank.Common\obj\Debug\NexBank.Common.dll
+D:\2026\NexBank\NexBank.Common\obj\Debug\NexBank.Common.pdb

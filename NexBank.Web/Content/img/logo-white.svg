@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64">
+  <rect x="2" y="8" width="48" height="48" rx="10" fill="#ffffff" opacity="0.15"/>
+  <rect x="2" y="8" width="48" height="48" rx="10" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.5"/>
+  <path d="M14 40 V24 h8 l6 12 6-12 h8 v16 h-6 V30 l-6 10 h-4 l-6-10 v10 z" fill="#ffffff"/>
+  <text x="62" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">NexBank</text>
+</svg>
