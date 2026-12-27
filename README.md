@@ -18,7 +18,7 @@ Before running **NexBank** locally, ensure you have the following installed:
 Open a terminal or command prompt and clone the repository:
 
 ```bash
-git clone [https://github.com/CodeSuit/NexBank.git](https://github.com/CodeSuit/NexBank.git)
+git clone(https://github.com/CodeSuit/NexBank.git)
 cd NexBank
 ```
 
