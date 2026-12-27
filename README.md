@@ -98,4 +98,13 @@ Since NexBank uses separate projects for the Web Forms UI and the Web API:
 | **SQL Server login / connection failed** | Confirm the SQL Server service is running in `services.msc`, verify your `Data Source` name, and ensure `TrustServerCertificate=True` is present if using newer SQL drivers. |
 | **NuGet package restore errors** | Run `Update-Package -reinstall` in the **Package Manager Console**, then clean and rebuild the solution. |
 | **API requests failing from Web Forms** | Check that both startup projects are running and that the port number in the Web Forms `Web.config` matches the Web API's IIS Express port in **Project Properties → Web**. |
+
+
+
+
+
+
+
+
+
 [![Architecture diagram of codesuit/nexbank](https://gitdiagram.com/codesuit/nexbank/diagram.png)](https://gitdiagram.com/codesuit/nexbank?utm_source=readme&utm_medium=picture)
